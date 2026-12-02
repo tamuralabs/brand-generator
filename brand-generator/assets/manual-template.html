@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Base de composição para manual de marca</title>
+<!--
+BASE OPCIONAL, NÃO É UMA IDENTIDADE FINAL.
+1. Escolher formato, grid, ritmo e navegação conforme a marca.
+2. Substituir os tokens neutros e carregar fontes reais por @font-face.
+3. Adaptar os layouts úteis; não copiar todas as páginas por obrigação.
+4. Substituir exemplos por assets aprovados e conteúdo da marca.
+5. Exportar, inspecionar PDF e conferir conteúdo que overflow pode esconder.
+Os nomes cover/divider/content/image-slide/closing preservam a base anterior.
+-->
+<style>
+:root {
+  /* Valores neutros de demonstração. Substituir pela identidade definida. */
+  --brand: #303030;
+  --accent: #777777;
+  --bg: #f4f4f4;
+  --surface: #ffffff;
+  --ink: #222222;
+  --inverse: #ffffff;
+  --rule: #b8b8b8;
+  --font-display: Georgia, serif;
+  --font-text: Arial, sans-serif;
+  --display-weight: 400;
+  --tracking: 0;
+  --radius: 0px;
+  --page-width: 1920px;
+  --page-height: 1080px;
+  --page-padding: 88px;
+  --gutter: 64px;
+}
+/* Adicionar @font-face local e os pesos reais da identidade. */
+@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-text); color: var(--ink); }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking); }
+h1 { font-size: 108px; line-height: 1.02; }
+h2 { font-size: 64px; line-height: 1.08; }
+h3 { font-size: 36px; line-height: 1.15; }
+p { font-size: 28px; line-height: 1.45; max-width: 36em; }
+.slide { width: var(--page-width); height: var(--page-height); padding: var(--page-padding);
+  background: var(--bg); position: relative; overflow: hidden; break-after: page;
+  page-break-after: always; }
+.slide:last-child { break-after: auto; page-break-after: auto; }
+.crumb { font-size: 20px; letter-spacing: .04em; display: flex; gap: 24px; margin-bottom: 60px; }
+.crumb span + span::before { content: '/'; margin-right: 24px; color: var(--accent); }
+.kicker { font-size: 21px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 24px; }
+.caption { font-size: 22px; line-height: 1.4; margin-top: 20px; max-width: none; }
+.folio { position: absolute; left: var(--page-padding); right: var(--page-padding); bottom: 40px;
+  display: flex; justify-content: space-between; font-size: 18px; }
+.stack { display: flex; flex-direction: column; gap: 30px; }
+.two-column { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+.panel { background: var(--surface); padding: 48px; border-radius: var(--radius); }
+.on-brand { background: var(--brand); color: var(--inverse); }
+.on-brand .crumb span + span::before { color: var(--inverse); }
+
+/* Abertura: hierarquia de escala, sem uma moldura visual obrigatória. */
+.cover { display: flex; flex-direction: column; justify-content: space-between; }
+.cover .identity { font-family: var(--font-display); font-size: 190px; line-height: 1; }
+.cover .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gutter); }
+.cover .bottom p { max-width: 22em; }
+
+/* Editorial: mensagem de um lado e demonstração visual do outro. */
+.editorial { padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.editorial .copy { padding: var(--page-padding); display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+.editorial .visual { background: var(--brand); overflow: hidden; }
+.visual img { width: 100%; height: 100%; object-fit: cover; }
+.visual svg { width: 100%; height: 100%; display: block; }
+
+/* Divisor: a marca define cor, alinhamento, proporção e presença de grafismos. */
+.divider { display: flex; flex-direction: column; justify-content: flex-end; gap: 36px; padding-bottom: 140px; }
+.divider .num { font-family: var(--font-display); font-size: 160px; line-height: 1; }
+.divider h1 { max-width: 12em; }
+
+/* Regra técnica: a demonstração recebe mais espaço que o texto de apoio. */
+.content .body { display: grid; grid-template-columns: .8fr 1.4fr; gap: var(--gutter); }
+.showcase { min-height: 530px; background: var(--surface); display: flex;
+  align-items: center; justify-content: center; padding: 48px; border-radius: var(--radius); }
+.showcase img, .showcase svg { max-width: 100%; max-height: 520px; }
+.demo-wordmark { font-family: var(--font-display); font-size: 160px; }
+
+/* Specimen: texto real e papéis tipográficos, além do alfabeto. */
+.specimen .hero { margin-top: 30px; max-width: 12em; }
+.specimen .details { margin-top: 70px; padding-top: 32px; border-top: 1px solid var(--rule); }
+
+/* Imagem ampla: aplicação de ponta a ponta, se adequada à direção editorial. */
+.image-slide { padding: 0; }
+.image-slide .visual { height: 790px; overflow: hidden; }
+.image-slide .band { padding: 42px var(--page-padding); display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gutter); }
+.image-slide .band p { max-width: 30em; font-size: 24px; }
+
+/* Galeria: confrontar usos com intensidades e escalas distintas. */
+.gallery .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 54px; }
+.gallery figure .art { height: 480px; background: var(--surface); padding: 36px; display: flex; flex-direction: column; justify-content: space-between; }
+.gallery .art.strong { background: var(--brand); color: var(--inverse); }
+.gallery .art.quiet { border: 1px solid var(--rule); }
+.gallery .art.info { border-top: 6px solid var(--brand); }
+.gallery .art p { font-size: 24px; }
+.closing { display: flex; flex-direction: column; justify-content: center; gap: 42px; }
+@media screen {
+  body { background: #d8d8d8; }
+  .slide { margin-bottom: 24px; }
+}
+@media print { .slide { margin: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<section class="slide cover on-brand">
+  <div class="kicker">Exemplo de abertura, adaptar à marca</div>
+  <div class="identity">MARCA</div>
+  <div class="bottom">
+    <h1>Manual<br>de marca</h1>
+    <p>Inserir a assinatura aprovada e uma aplicação que apresente a ideia da marca.</p>
+  </div>
+</section>
+
+<section class="slide editorial">
+  <div class="copy">
+    <div class="kicker">Conceito</div>
+    <h2>Uma ideia que aparece nas escolhas.</h2>
+    <p>Explicar a ligação entre uma verdade do negócio e a linguagem, acompanhada de evidência visual.</p>
+    <p class="caption">Área ao lado: imagem, detalhe ou composição autoral da marca.</p>
+  </div>
+  <div class="visual" aria-label="Área de demonstração, substituir por asset aprovado">
+    <svg viewBox="0 0 960 1080" role="img" aria-label="Demonstração neutra de escala e espaço">
+      <rect width="960" height="1080" fill="var(--brand)"/>
+      <rect x="160" y="190" width="640" height="460" fill="var(--bg)"/>
+      <rect x="160" y="700" width="260" height="190" fill="var(--accent)"/>
+    </svg>
+  </div>
+</section>
+
+<section class="slide divider on-brand">
+  <div class="num">01</div>
+  <h1>Como aparecemos</h1>
+  <p>Cor e composição deste divisor devem vir da direção da marca. Usar divisor apenas quando ajudar a navegação.</p>
+</section>
+
+<section class="slide content">
+  <div class="crumb"><span>Marca</span><span>Assinatura</span></div>
+  <div class="body">
+    <div class="stack">
+      <h2>Uma versão,<br>uma função.</h2>
+      <p>Mostrar a assinatura real e explicar onde ela entra. Substituir por regras específicas, incluindo proteção e mínimo testado.</p>
+      <p class="caption">O desenho de demonstração não é um logo final.</p>
+    </div>
+    <div>
+      <div class="showcase"><div class="demo-wordmark">MARCA</div></div>
+      <p class="caption">Adicionar demonstrações de proteção e redução com medidas conferidas.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Manual de marca</span><span>04</span></div>
+</section>
+
+<section class="slide specimen">
+  <div class="crumb"><span>Marca</span><span>Tipografia</span></div>
+  <h1 class="hero">A letra tem função.<br>O texto tem ritmo.</h1>
+  <div class="details two-column">
+    <div class="stack">
+      <h3>Expressão</h3>
+      <p>Aplicar fonte, peso, espaçamento e entrelinha definidos, com uma frase real da marca.</p>
+    </div>
+    <div class="stack">
+      <h3>Informação</h3>
+      <p>Conferir acentos, números e pesos: ação, coração, 1234567890. A leitura precisa funcionar no tamanho de uso.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Manual de marca</span><span>05</span></div>
+</section>
+
+<section class="slide image-slide">
+  <div class="visual" aria-label="Área reservada para uma aplicação real">
+    <svg viewBox="0 0 1920 790" role="img" aria-label="Área visual de demonstração, substituir por aplicação">
+      <rect width="1920" height="790" fill="var(--brand)"/>
+      <rect x="300" y="140" width="1320" height="510" fill="var(--bg)"/>
+      <text x="960" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="60" fill="var(--ink)">Inserir aplicação aprovada</text>
+    </svg>
+  </div>
+  <div class="band">
+    <h2>Marca em uso.</h2>
+    <p>Imagem ampla para mostrar material, escala e contexto. A arte e a cena precisam corresponder aos arquivos finais.</p>
+  </div>
+</section>
+
+<section class="slide gallery">
+  <div class="crumb"><span>Marca</span><span>Variação do sistema</span></div>
+  <h2>Peças diferentes, linguagem comum.</h2>
+  <div class="grid">
+    <figure><div class="art strong"><h3>Expressiva</h3><p>Demonstrar a intensidade máxima com foco definido.</p></div><figcaption class="caption">Protagonista visível, apoios subordinados.</figcaption></figure>
+    <figure><div class="art quiet"><h3>Cotidiana</h3><p>Manter a identidade com menos elementos e mais espaço.</p></div><figcaption class="caption">A linguagem permanece no uso simples.</figcaption></figure>
+    <figure><div class="art info"><h3>Informativa</h3><p>Organizar conteúdo denso com hierarquia e leitura.</p></div><figcaption class="caption">A informação é parte do sistema.</figcaption></figure>
+  </div>
+  <div class="folio"><span>Manual de marca</span><span>07</span></div>
+</section>
+
+<section class="slide closing on-brand">
+  <div class="kicker">Arquivos e continuidade</div>
+  <h1>Como criar<br>a próxima peça.</h1>
+  <p>Inserir o caminho ou link real da entrega e explicar quais regras preservam a marca ao variar formato e conteúdo.</p>
+  <p class="caption">Identificar autoria, data e contato somente com dados verificados, quando pertinentes.</p>
+</section>
+
+</body>
+</html>

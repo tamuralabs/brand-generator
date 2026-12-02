@@ -1,0 +1,131 @@
+{
+  "$comment": "Fixed vocabulary for DESIGN.md (brand-generator/references/design-md.md, formerly the design-builder skill). Values marked 'variable' are per-brand and captured during the interview; everything else is canonical and must not drift. En-dash in numeric ranges is allowed; em-dash is banned everywhere.",
+
+  "interview_sections": [
+    { "n": 1, "title": "Overview" },
+    { "n": 2, "title": "Colors" },
+    { "n": 3, "title": "Typography" },
+    { "n": 4, "title": "Spacing & Rounded" },
+    { "n": 5, "title": "Elevation & Depth" },
+    { "n": 6, "title": "Components" },
+    { "n": 7, "title": "Do's and Don'ts" },
+    { "n": 8, "title": "Responsive Behavior" },
+    { "n": 9, "title": "Iteration Guide" },
+    { "n": 10, "title": "Known Gaps" }
+  ],
+
+  "body_section_order": [
+    "Overview",
+    "Colors",
+    "Typography",
+    "Layout",
+    "Elevation & Depth",
+    "Shapes",
+    "Components",
+    "Do's and Don'ts",
+    "Responsive Behavior",
+    "Iteration Guide",
+    "Known Gaps"
+  ],
+
+  "typography_roles": [
+    "display-campaign",
+    "heading-xl",
+    "heading-lg",
+    "heading-md",
+    "body-md",
+    "body-strong",
+    "button-lg",
+    "button-md",
+    "button-sm",
+    "link-md",
+    "caption-md",
+    "caption-sm",
+    "utility-xs"
+  ],
+
+  "component_names": {
+    "buttons": [
+      "button-primary",
+      "button-primary-active",
+      "button-secondary",
+      "button-outline-on-image",
+      "button-icon-circular",
+      "filter-chip",
+      "filter-chip-active"
+    ],
+    "inputs": [
+      "search-pill",
+      "search-pill-focused"
+    ],
+    "cards": [
+      "product-card",
+      "product-card-image",
+      "campaign-tile",
+      "category-icon-card",
+      "member-benefit-card",
+      "swatch-dot",
+      "swatch-dot-active",
+      "badge-promo",
+      "badge-sale-text"
+    ],
+    "navigation": [
+      "utility-bar",
+      "primary-nav",
+      "filter-sidebar",
+      "footer"
+    ],
+    "signature_examples": [
+      "pdp-disclosure-row",
+      "faq-row",
+      "hero-with-overlay"
+    ]
+  },
+
+  "spacing_tokens": {
+    "base_unit_options": ["4px", "8px"],
+    "scale": [
+      { "token": "xxs", "value": "2px" },
+      { "token": "xs", "value": "4px" },
+      { "token": "sm", "value": "8px" },
+      { "token": "md", "value": "12px" },
+      { "token": "lg", "value": "18px" },
+      { "token": "xl", "value": "24px" },
+      { "token": "xxl", "value": "30px" },
+      { "token": "section", "value": "variable" }
+    ]
+  },
+
+  "rounded_scale": {
+    "order": ["none", "sm", "md", "lg", "full"],
+    "fixed": { "none": "0px", "full": "9999px" },
+    "variable": ["sm", "md", "lg"]
+  },
+
+  "breakpoints": [
+    { "name": "ultrawide", "width": "1920px+" },
+    { "name": "desktop-large", "width": "1440px" },
+    { "name": "desktop", "width": "1200px" },
+    { "name": "desktop-small", "width": "1024px" },
+    { "name": "tablet", "width": "1023–961px" },
+    { "name": "tablet-narrow", "width": "960–640px" },
+    { "name": "mobile-landscape", "width": "639–600px" },
+    { "name": "mobile", "width": "599–320px" }
+  ],
+
+  "fixed_option_questions": {
+    "base_spacing_unit": ["4px", "8px"],
+    "cta_shape": ["sharp", "pill"],
+    "card_radius": ["none", "sm", "md", "lg", "full"],
+    "headline_case": ["sentence", "title", "all-caps"],
+    "letter_spacing": ["tight", "neutral", "expanded"],
+    "tabular_nums": ["yes", "no"],
+    "hover_states_policy": ["documented", "not documented"]
+  },
+
+  "contrast_thresholds": {
+    "body": 4.5,
+    "large_text": 3.0,
+    "large_text_definition": ">=18px bold (or >=24px regular)"
+  }
+}
